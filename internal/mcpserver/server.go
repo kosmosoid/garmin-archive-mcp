@@ -11,8 +11,8 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/kosmosoid/garmin-ai/internal/freshness"
-	"github.com/kosmosoid/garmin-ai/internal/store"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/freshness"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/store"
 )
 
 // Version is reported to MCP clients.
@@ -48,7 +48,7 @@ func newServer(db *sql.DB, now func() time.Time) *mcp.Server {
 // newServerTools is newServer that also returns the tools, so tests can tune
 // them before connecting.
 func newServerTools(db *sql.DB, now func() time.Time) (*mcp.Server, *tools) {
-	s := mcp.NewServer(&mcp.Implementation{Name: "garmin-ai", Version: Version}, nil)
+	s := mcp.NewServer(&mcp.Implementation{Name: "garmin-archive-mcp", Version: Version}, nil)
 	t := &tools{db: db, now: now, sqlTimeout: defaultSQLTimeout}
 	t.register(s)
 	return s, t

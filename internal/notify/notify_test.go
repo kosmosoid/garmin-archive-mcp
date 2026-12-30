@@ -6,9 +6,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kosmosoid/garmin-ai/internal/freshness"
-	"github.com/kosmosoid/garmin-ai/internal/garmin"
-	"github.com/kosmosoid/garmin-ai/internal/syncer"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/freshness"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/garmin"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/syncer"
 )
 
 type harness struct {

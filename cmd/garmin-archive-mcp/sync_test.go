@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/kosmosoid/garmin-ai/internal/store"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/store"
 )
 
 // syncEnv points the data dir and HOME at a temp dir (no default key file)
@@ -18,7 +18,7 @@ func syncEnv(t *testing.T) string {
 	t.Helper()
 	dir := t.TempDir()
 	t.Setenv("HOME", filepath.Join(dir, "home"))
-	t.Setenv("GARMIN_AI_DATA_DIR", filepath.Join(dir, "data"))
+	t.Setenv("GARMIN_ARCHIVE_DATA_DIR", filepath.Join(dir, "data"))
 	t.Setenv("GARMIN_PERSONAL_API_KEY", "")
 	// Never reach the real API, even by mistake.
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {

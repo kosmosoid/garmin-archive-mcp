@@ -11,7 +11,7 @@ import (
 	"text/template"
 )
 
-const launchdLabel = "com.garmin-ai.sync"
+const launchdLabel = "com.garmin-archive-mcp.sync"
 
 //go:embed plist.tmpl
 var plistTmpl string
@@ -42,7 +42,7 @@ func renderPlist(binary, logPath, dataDir string) (string, error) {
 // installLaunchd writes the plist under home/Library/LaunchAgents and creates
 // the log directory. It never runs launchctl; it prints the command instead.
 func installLaunchd(home, binary, dataDir string, uid int, stdout io.Writer) error {
-	logDir := filepath.Join(home, "Library", "Logs", "garmin-ai")
+	logDir := filepath.Join(home, "Library", "Logs", "garmin-archive-mcp")
 	if err := os.MkdirAll(logDir, 0o700); err != nil {
 		return err
 	}
@@ -79,7 +79,7 @@ func runInstallLaunchd(stdout, stderr io.Writer) int {
 		fmt.Fprintln(stderr, "error:", err)
 		return 1
 	}
-	if err := installLaunchd(home, exe, os.Getenv("GARMIN_AI_DATA_DIR"), os.Getuid(), stdout); err != nil {
+	if err := installLaunchd(home, exe, os.Getenv("GARMIN_ARCHIVE_DATA_DIR"), os.Getuid(), stdout); err != nil {
 		fmt.Fprintln(stderr, "error:", err)
 		return 1
 	}

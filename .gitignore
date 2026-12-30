@@ -1,5 +1,5 @@
 # build output
-/garmin-ai
+/garmin-archive-mcp
 
 # local data and secrets
 *.db

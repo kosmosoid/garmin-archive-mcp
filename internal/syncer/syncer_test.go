@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kosmosoid/garmin-ai/internal/catalog"
-	"github.com/kosmosoid/garmin-ai/internal/config"
-	"github.com/kosmosoid/garmin-ai/internal/garmin"
-	"github.com/kosmosoid/garmin-ai/internal/store"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/catalog"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/config"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/garmin"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/store"
 )
 
 var today = catalog.Date{Y: 2026, M: 12, D: 9}

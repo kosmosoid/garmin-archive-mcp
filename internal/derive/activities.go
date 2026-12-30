@@ -11,9 +11,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kosmosoid/garmin-ai/internal/config"
-	"github.com/kosmosoid/garmin-ai/internal/fitparse"
-	"github.com/kosmosoid/garmin-ai/internal/store"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/config"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/fitparse"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/store"
 )
 
 var activityCols = []string{"id", "name", "type", "sub_type", "event_type", "start_utc", "start_local", "distance_m",

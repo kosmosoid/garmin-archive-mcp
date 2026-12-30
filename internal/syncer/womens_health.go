@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/kosmosoid/garmin-ai/internal/catalog"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/catalog"
 )
 
 const (

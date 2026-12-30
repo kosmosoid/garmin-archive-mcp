@@ -89,7 +89,7 @@ func TestResolveAPIKey_WarnsOnLoosePermissions(t *testing.T) {
 
 func TestDefaultPaths_EnvOverride(t *testing.T) {
 	root := filepath.Join(t.TempDir(), "data")
-	t.Setenv("GARMIN_AI_DATA_DIR", root)
+	t.Setenv("GARMIN_ARCHIVE_DATA_DIR", root)
 	p, err := DefaultPaths()
 	if err != nil {
 		t.Fatal(err)

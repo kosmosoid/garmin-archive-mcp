@@ -1,4 +1,4 @@
-# garmin-ai
+# garmin-archive-mcp
 
 [English](README.md) | Русский
 
@@ -30,10 +30,10 @@
 **1. Установите программу**
 
 ```sh
-go install github.com/kosmosoid/garmin-ai/cmd/garmin-ai@latest
+go install github.com/kosmosoid/garmin-archive-mcp/cmd/garmin-archive-mcp@latest
 ```
 
-Бинарник окажется в `$(go env GOPATH)/bin`; эта папка должна быть в `PATH`. Сборка из клона репозитория: `go build -o garmin-ai ./cmd/garmin-ai`.
+Бинарник окажется в `$(go env GOPATH)/bin`; эта папка должна быть в `PATH`. Сборка из клона репозитория: `go build -o garmin-archive-mcp ./cmd/garmin-archive-mcp`.
 
 **2. Сохраните ключ API**
 
@@ -47,8 +47,8 @@ mkdir -p ~/.config/garmin
 **3. Скачайте данные**
 
 ```sh
-garmin-ai sync
-garmin-ai status
+garmin-archive-mcp sync
+garmin-archive-mcp status
 ```
 
 За один запуск выполняется до 500 запросов, не чаще одного в секунду. История загружается частями: повторяйте `sync`, пока `status` не покажет `done` по всем эндпоинтам, или доверьте это запуску по расписанию.
@@ -56,15 +56,15 @@ garmin-ai status
 **4. Подключите Claude Code**
 
 ```sh
-claude mcp add garmin-ai -- "$(command -v garmin-ai)" mcp
+claude mcp add garmin-archive-mcp -- "$(command -v garmin-archive-mcp)" mcp
 ```
 
-Подойдёт и любой другой клиент MCP: он должен запускать `garmin-ai mcp` через stdio.
+Подойдёт и любой другой клиент MCP: он должен запускать `garmin-archive-mcp mcp` через stdio.
 
 **5. Включите автоматическую синхронизацию (по желанию)**
 
 ```sh
-garmin-ai install-launchd
+garmin-archive-mcp install-launchd
 ```
 
 Команда создаёт агент launchd, который запускает синхронизацию каждые 30 минут и при входе в систему, и печатает команду `launchctl` для его включения. Сама она эту команду не выполняет.
@@ -117,7 +117,7 @@ garmin-ai install-launchd
 
 **launchd не видит переменные из вашей оболочки**, поэтому для синхронизации по расписанию ключ должен лежать в файле.
 
-Данные хранятся в `~/Library/Application Support/garmin-ai/`. Другую папку можно задать через `GARMIN_AI_DATA_DIR`; сделайте это до `install-launchd`, чтобы агент использовал ту же папку.
+Данные хранятся в `~/Library/Application Support/garmin-archive-mcp/`. Другую папку можно задать через `GARMIN_ARCHIVE_DATA_DIR`; сделайте это до `install-launchd`, чтобы агент использовал ту же папку.
 
 | Файл | Содержимое |
 |---|---|
@@ -132,15 +132,15 @@ garmin-ai install-launchd
 
 ## Если что-то не работает
 
-**Истёк ключ.** Создайте новый, замените содержимое файла с ключом, удалите `token.json` из папки данных и запустите `garmin-ai sync`.
+**Истёк ключ.** Создайте новый, замените содержимое файла с ключом, удалите `token.json` из папки данных и запустите `garmin-archive-mcp sync`.
 
-**Не работает синхронизация по расписанию.** Посмотрите `~/Library/Logs/garmin-ai/sync.log`, затем `garmin-ai status`.
+**Не работает синхронизация по расписанию.** Посмотрите `~/Library/Logs/garmin-archive-mcp/sync.log`, затем `garmin-archive-mcp status`.
 
 **Как отключить расписание.**
 
 ```sh
-launchctl bootout gui/$(id -u)/com.garmin-ai.sync
-rm ~/Library/LaunchAgents/com.garmin-ai.sync.plist
+launchctl bootout gui/$(id -u)/com.garmin-archive-mcp.sync
+rm ~/Library/LaunchAgents/com.garmin-archive-mcp.sync.plist
 ```
 
 ## Ограничения

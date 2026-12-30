@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kosmosoid/garmin-ai/internal/store"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/store"
 )
 
 var now = time.Date(2026, 12, 9, 12, 0, 0, 0, time.UTC)

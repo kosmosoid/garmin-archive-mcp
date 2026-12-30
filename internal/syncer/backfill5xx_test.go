@@ -6,8 +6,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/kosmosoid/garmin-ai/internal/catalog"
-	"github.com/kosmosoid/garmin-ai/internal/garmin"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/catalog"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/garmin"
 )
 
 const wPath = "/weight-service/weight/all/"

@@ -10,7 +10,7 @@ import (
 	"strings"
 )
 
-// Paths lists every file and directory garmin-ai keeps on disk.
+// Paths lists every file and directory garmin-archive-mcp keeps on disk.
 type Paths struct {
 	DataDir, DB, FITDir, Token, Lock, NotifyState string
 }
@@ -18,16 +18,16 @@ type Paths struct {
 // warnOut receives non-fatal warnings; replaced in tests.
 var warnOut io.Writer = os.Stderr
 
-// DefaultPaths resolves the data directory (GARMIN_AI_DATA_DIR overrides the
+// DefaultPaths resolves the data directory (GARMIN_ARCHIVE_DATA_DIR overrides the
 // macOS default) and creates it and the FIT directory with mode 0700.
 func DefaultPaths() (Paths, error) {
-	dir := os.Getenv("GARMIN_AI_DATA_DIR")
+	dir := os.Getenv("GARMIN_ARCHIVE_DATA_DIR")
 	if dir == "" {
 		home, err := os.UserHomeDir()
 		if err != nil {
 			return Paths{}, fmt.Errorf("resolve home dir: %w", err)
 		}
-		dir = filepath.Join(home, "Library", "Application Support", "garmin-ai")
+		dir = filepath.Join(home, "Library", "Application Support", "garmin-archive-mcp")
 	}
 	p := Paths{
 		DataDir:     dir,

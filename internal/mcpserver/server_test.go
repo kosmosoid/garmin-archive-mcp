@@ -11,9 +11,9 @@ import (
 
 	"github.com/modelcontextprotocol/go-sdk/mcp"
 
-	"github.com/kosmosoid/garmin-ai/internal/config"
-	"github.com/kosmosoid/garmin-ai/internal/derive"
-	"github.com/kosmosoid/garmin-ai/internal/store"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/config"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/derive"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/store"
 )
 
 const sampleID = "1000000001"

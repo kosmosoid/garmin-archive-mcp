@@ -1,4 +1,4 @@
-# garmin-ai
+# garmin-archive-mcp
 
 English | [Русский](README.ru.md)
 
@@ -30,10 +30,10 @@ MCP answers go to the client you connect, so your health data reaches that clien
 **1. Install**
 
 ```sh
-go install github.com/kosmosoid/garmin-ai/cmd/garmin-ai@latest
+go install github.com/kosmosoid/garmin-archive-mcp/cmd/garmin-archive-mcp@latest
 ```
 
-The binary lands in `$(go env GOPATH)/bin`; make sure that directory is in your `PATH`. To build from a clone instead: `go build -o garmin-ai ./cmd/garmin-ai`.
+The binary lands in `$(go env GOPATH)/bin`; make sure that directory is in your `PATH`. To build from a clone instead: `go build -o garmin-archive-mcp ./cmd/garmin-archive-mcp`.
 
 **2. Save your API key**
 
@@ -47,8 +47,8 @@ mkdir -p ~/.config/garmin
 **3. Download your data**
 
 ```sh
-garmin-ai sync
-garmin-ai status
+garmin-archive-mcp sync
+garmin-archive-mcp status
 ```
 
 One run makes up to 500 requests, at most one per second. History is fetched in portions: repeat `sync` until `status` shows `done` for every endpoint, or let the scheduled job do it.
@@ -56,15 +56,15 @@ One run makes up to 500 requests, at most one per second. History is fetched in 
 **4. Connect Claude Code**
 
 ```sh
-claude mcp add garmin-ai -- "$(command -v garmin-ai)" mcp
+claude mcp add garmin-archive-mcp -- "$(command -v garmin-archive-mcp)" mcp
 ```
 
-Any other MCP client works too: have it start `garmin-ai mcp` over stdio.
+Any other MCP client works too: have it start `garmin-archive-mcp mcp` over stdio.
 
 **5. Sync automatically (optional)**
 
 ```sh
-garmin-ai install-launchd
+garmin-archive-mcp install-launchd
 ```
 
 This writes a launchd agent that syncs every 30 minutes and at login, and prints the `launchctl` command that enables it. It does not run that command for you.
@@ -117,7 +117,7 @@ The API key is looked up in this order:
 
 **launchd does not see variables from your shell**, so scheduled syncs need the key in the file.
 
-Data lives in `~/Library/Application Support/garmin-ai/`. Set `GARMIN_AI_DATA_DIR` to move it, and set it before `install-launchd` so that the agent uses the same place.
+Data lives in `~/Library/Application Support/garmin-archive-mcp/`. Set `GARMIN_ARCHIVE_DATA_DIR` to move it, and set it before `install-launchd` so that the agent uses the same place.
 
 | File | Contents |
 |---|---|
@@ -132,15 +132,15 @@ Menstrual cycle endpoints are synced only if you use them: once every 30 days th
 
 ## Troubleshooting
 
-**The key expired.** Create a new one, replace the contents of the key file, delete `token.json` from the data directory and run `garmin-ai sync`.
+**The key expired.** Create a new one, replace the contents of the key file, delete `token.json` from the data directory and run `garmin-archive-mcp sync`.
 
-**Scheduled syncs do not run.** Read `~/Library/Logs/garmin-ai/sync.log`, then `garmin-ai status`.
+**Scheduled syncs do not run.** Read `~/Library/Logs/garmin-archive-mcp/sync.log`, then `garmin-archive-mcp status`.
 
 **Turn scheduling off.**
 
 ```sh
-launchctl bootout gui/$(id -u)/com.garmin-ai.sync
-rm ~/Library/LaunchAgents/com.garmin-ai.sync.plist
+launchctl bootout gui/$(id -u)/com.garmin-archive-mcp.sync
+rm ~/Library/LaunchAgents/com.garmin-archive-mcp.sync.plist
 ```
 
 ## Limitations

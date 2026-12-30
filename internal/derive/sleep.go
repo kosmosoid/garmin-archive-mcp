@@ -1,6 +1,6 @@
 package derive
 
-import "github.com/kosmosoid/garmin-ai/internal/store"
+import "github.com/kosmosoid/garmin-archive-mcp/internal/store"
 
 var sleepCols = []string{"date", "start_utc", "end_utc", "start_local", "end_local", "total_s", "deep_s", "light_s",
 	"rem_s", "awake_s", "nap_s", "score", "score_qualifier", "feedback", "avg_hr", "avg_respiration",

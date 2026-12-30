@@ -10,8 +10,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kosmosoid/garmin-ai/internal/config"
-	"github.com/kosmosoid/garmin-ai/internal/store"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/config"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/store"
 )
 
 var t0 = time.Date(2026, 12, 9, 10, 0, 0, 0, time.UTC)

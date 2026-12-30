@@ -11,8 +11,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/kosmosoid/garmin-ai/internal/catalog"
-	"github.com/kosmosoid/garmin-ai/internal/garmin"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/catalog"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/garmin"
 )
 
 // actServer is a fake Garmin activity list: newest first.

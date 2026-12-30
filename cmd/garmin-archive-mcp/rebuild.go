@@ -5,10 +5,10 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/kosmosoid/garmin-ai/internal/config"
-	"github.com/kosmosoid/garmin-ai/internal/derive"
-	"github.com/kosmosoid/garmin-ai/internal/store"
-	"github.com/kosmosoid/garmin-ai/internal/syncer"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/config"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/derive"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/store"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/syncer"
 )
 
 // runRebuild recomputes the derived tables from the raw archive and re-parses

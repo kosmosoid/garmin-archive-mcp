@@ -1,4 +1,4 @@
-// Command garmin-ai archives Garmin Connect Personal API data and serves it via MCP.
+// Command garmin-archive-mcp archives Garmin Connect Personal API data and serves it via MCP.
 package main
 
 import (
@@ -6,7 +6,7 @@ import (
 	"os"
 )
 
-const usage = `usage: garmin-ai <command>
+const usage = `usage: garmin-archive-mcp <command>
 
 commands:
   sync              download new data from Garmin Connect

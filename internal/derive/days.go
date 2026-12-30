@@ -1,6 +1,6 @@
 package derive
 
-import "github.com/kosmosoid/garmin-ai/internal/store"
+import "github.com/kosmosoid/garmin-archive-mcp/internal/store"
 
 var dayCols = []string{"date", "steps", "distance_m", "steps_goal", "floors", "total_kcal", "active_kcal", "bmr_kcal",
 	"resting_hr", "min_hr", "max_hr", "avg_stress", "max_stress", "bb_min", "bb_max", "bb_charged", "bb_drained",

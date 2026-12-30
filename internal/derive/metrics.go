@@ -3,7 +3,7 @@ package derive
 import (
 	"strings"
 
-	"github.com/kosmosoid/garmin-ai/internal/store"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/store"
 )
 
 var (

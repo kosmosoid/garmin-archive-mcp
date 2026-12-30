@@ -11,8 +11,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kosmosoid/garmin-ai/internal/config"
-	"github.com/kosmosoid/garmin-ai/internal/store"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/config"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/store"
 )
 
 // table is one derived table: its columns (in DDL order, primary key

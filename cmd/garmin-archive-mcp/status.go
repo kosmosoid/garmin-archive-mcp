@@ -6,9 +6,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/kosmosoid/garmin-ai/internal/config"
-	"github.com/kosmosoid/garmin-ai/internal/freshness"
-	"github.com/kosmosoid/garmin-ai/internal/store"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/config"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/freshness"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/store"
 )
 
 // runStatus prints a human-readable archive status to stdout.

@@ -1,4 +1,4 @@
-module github.com/kosmosoid/garmin-ai
+module github.com/kosmosoid/garmin-archive-mcp
 
 go 1.26.4
 

@@ -12,14 +12,14 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/kosmosoid/garmin-ai/internal/catalog"
-	"github.com/kosmosoid/garmin-ai/internal/config"
-	"github.com/kosmosoid/garmin-ai/internal/derive"
-	"github.com/kosmosoid/garmin-ai/internal/freshness"
-	"github.com/kosmosoid/garmin-ai/internal/garmin"
-	"github.com/kosmosoid/garmin-ai/internal/notify"
-	"github.com/kosmosoid/garmin-ai/internal/store"
-	"github.com/kosmosoid/garmin-ai/internal/syncer"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/catalog"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/config"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/derive"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/freshness"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/garmin"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/notify"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/store"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/syncer"
 )
 
 const (

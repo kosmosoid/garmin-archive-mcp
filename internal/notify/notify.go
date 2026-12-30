@@ -10,9 +10,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/kosmosoid/garmin-ai/internal/freshness"
-	"github.com/kosmosoid/garmin-ai/internal/garmin"
-	"github.com/kosmosoid/garmin-ai/internal/syncer"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/freshness"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/garmin"
+	"github.com/kosmosoid/garmin-archive-mcp/internal/syncer"
 )
 
 const (
@@ -60,7 +60,7 @@ func (n *Notifier) send(kind, text string) error {
 	if run == nil {
 		run = func(name string, args ...string) error { return exec.Command(name, args...).Run() }
 	}
-	script := fmt.Sprintf("display notification \"%s\" with title \"garmin-ai\"", escape(text))
+	script := fmt.Sprintf("display notification \"%s\" with title \"garmin-archive-mcp\"", escape(text))
 	if err := run("osascript", "-e", script); err != nil {
 		return fmt.Errorf("notify: %w", err)
 	}
