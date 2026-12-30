@@ -1,0 +1,18 @@
+# build output
+/garmin-ai
+
+# local data and secrets
+*.db
+*.db-*
+token.json
+.env
+.DS_Store
+
+# private working files: design notes, raw captures, Garmin's OpenAPI document
+/docs/
+/.local/
+/.claude/
+.superpowers/
+
+__pycache__/
+*.pyc

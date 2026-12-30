@@ -1,0 +1,97 @@
+{
+  "/activity-service/activity/activityTypes/simple": [],
+  "/activity-service/activity/{activityId}": [],
+  "/activity-service/activity/{activityId}/workouts": [],
+  "/activitylist-service/activities/search/activities": [
+    "activitySubType",
+    "activityType",
+    "decoDive",
+    "endDate",
+    "eventType",
+    "excludeChildren",
+    "excludedActivitySubType",
+    "favorite",
+    "leftLongitude",
+    "limit",
+    "lowerLatitude",
+    "lowerMaxDepth",
+    "maxBottomTime",
+    "maxDistance",
+    "maxDuration",
+    "maxElapsedDuration",
+    "maxElevation",
+    "minAvgPower",
+    "minBottomTime",
+    "minDistance",
+    "minDuration",
+    "minElapsedDuration",
+    "minElevation",
+    "requiredField",
+    "rightLongitude",
+    "search",
+    "sortBy",
+    "sortOrder",
+    "start",
+    "startDate",
+    "upperLatitude",
+    "upperMaxDepth"
+  ],
+  "/biometric-service/heartRateZones/v2": [
+    "generateDefaults"
+  ],
+  "/download-service/files/activity/{activityId}": [],
+  "/fitnessage-service/fitnessage/v2/{calendarDate}": [
+    "fullHistoryScan"
+  ],
+  "/goal-service/goal/user/effective/weightgoal/{startDate}/{endDate}": [],
+  "/hrv-service/hrv/daily/{fromDate}/{toDate}": [],
+  "/hrv-service/hrv/{calendarDate}": [],
+  "/metrics-service/metrics/maxmet/daily/{startDate}/{endDate}": [
+    "sport"
+  ],
+  "/nutrition-service/food/logs/{date}": [
+    "includeGoals",
+    "includeMedia",
+    "includeNutrition",
+    "mealId"
+  ],
+  "/periodichealth-service/menstrualcycle/dayview/{calendarDate}": [
+    "includeAnalysis",
+    "reducedResponse",
+    "skipbm",
+    "todayDate"
+  ],
+  "/periodichealth-service/menstrualcycle/summary/{calendarDate}": [],
+  "/sleep-service/sleep/dailySleep": [
+    "date"
+  ],
+  "/sleep-service/sleep/dailySleepSummariesByDate": [
+    "endDate",
+    "startDate"
+  ],
+  "/userprofile-service/userprofile/settings": [],
+  "/usersummary-service/stats/hydration/daily/{startDate}/{endDate}": [],
+  "/usersummary-service/stats/steps/daily/{startDate}/{endDate}": [],
+  "/usersummary-service/stats/stress/daily/{startDate}/{endDate}": [],
+  "/usersummary-service/usersummary/daily": [
+    "calendarDate"
+  ],
+  "/usersummary-service/v2/dailysummaries": [
+    "endDate",
+    "startDate"
+  ],
+  "/weight-service/weight/all/{startDate}/{endDate}": [],
+  "/weight-service/weight/range/{startDate}/{endDate}": [
+    "includeAll"
+  ],
+  "/wellness-service/wellness/bodyBattery/reports/daily": [
+    "chunks",
+    "endDate",
+    "startDate"
+  ],
+  "/wellness-service/wellness/daily/spo2acclimation/{calendarDate}": [],
+  "/wellness-service/wellness/dailyHeartRate": [
+    "date"
+  ],
+  "/wellnessactivity-service/activity/summary/range/{fromDate}/{untilDate}": []
+}

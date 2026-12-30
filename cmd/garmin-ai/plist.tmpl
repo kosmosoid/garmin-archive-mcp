@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>{{x .Label}}</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>{{x .Binary}}</string>
+		<string>sync</string>
+	</array>
+	<key>StartInterval</key>
+	<integer>1800</integer>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardOutPath</key>
+	<string>{{x .LogPath}}</string>
+	<key>StandardErrorPath</key>
+	<string>{{x .LogPath}}</string>
+{{- if .DataDir}}
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>GARMIN_AI_DATA_DIR</key>
+		<string>{{x .DataDir}}</string>
+	</dict>
+{{- end}}
+</dict>
+</plist>

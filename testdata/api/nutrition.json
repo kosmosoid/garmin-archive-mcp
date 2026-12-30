@@ -1,0 +1,74 @@
+{
+  "mealDate": "2026-12-08",
+  "dayStartTime": "07:00:00",
+  "dayEndTime": "22:00:00",
+  "dailyNutritionGoals": {
+    "calories": 2000,
+    "adjustedCalories": 2000,
+    "carbs": 250.0,
+    "adjustedCarbs": 250.0,
+    "fat": 67.0,
+    "adjustedFat": 67.0,
+    "protein": 100.0,
+    "adjustedProtein": 100.0
+  },
+  "mealDetails": [
+    {
+      "meal": {},
+      "mealNutritionGoals": {
+        "calories": 500,
+        "adjustedCalories": 500,
+        "carbs": 62.5,
+        "adjustedCarbs": 62.5,
+        "fat": 16.75,
+        "adjustedFat": 16.75,
+        "protein": 25.0,
+        "adjustedProtein": 25.0
+      },
+      "loggedFoods": []
+    },
+    {
+      "meal": {},
+      "mealNutritionGoals": {
+        "calories": 500,
+        "adjustedCalories": 500,
+        "carbs": 62.5,
+        "adjustedCarbs": 62.5,
+        "fat": 16.75,
+        "adjustedFat": 16.75,
+        "protein": 25.0,
+        "adjustedProtein": 25.0
+      },
+      "loggedFoods": []
+    },
+    {
+      "meal": {},
+      "mealNutritionGoals": {
+        "calories": 500,
+        "adjustedCalories": 500,
+        "carbs": 62.5,
+        "adjustedCarbs": 62.5,
+        "fat": 16.75,
+        "adjustedFat": 16.75,
+        "protein": 25.0,
+        "adjustedProtein": 25.0
+      },
+      "loggedFoods": []
+    },
+    {
+      "meal": {},
+      "mealNutritionGoals": {
+        "calories": 500,
+        "adjustedCalories": 500,
+        "carbs": 62.5,
+        "adjustedCarbs": 62.5,
+        "fat": 16.75,
+        "adjustedFat": 16.75,
+        "protein": 25.0,
+        "adjustedProtein": 25.0
+      },
+      "loggedFoods": []
+    }
+  ],
+  "loggedFoodsWithServingSizes": []
+}

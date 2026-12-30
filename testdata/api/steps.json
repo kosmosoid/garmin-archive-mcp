@@ -1,0 +1,44 @@
+[
+  {
+    "calendarDate": "2026-12-02",
+    "totalSteps": 8000,
+    "totalDistance": 6000,
+    "stepGoal": 7500
+  },
+  {
+    "calendarDate": "2026-12-03",
+    "totalSteps": 8250,
+    "totalDistance": 6187,
+    "stepGoal": 7500
+  },
+  {
+    "calendarDate": "2026-12-04",
+    "totalSteps": 8500,
+    "totalDistance": 6375,
+    "stepGoal": 7500
+  },
+  {
+    "calendarDate": "2026-12-05",
+    "totalSteps": 8750,
+    "totalDistance": 6562,
+    "stepGoal": 7500
+  },
+  {
+    "calendarDate": "2026-12-06",
+    "totalSteps": 9000,
+    "totalDistance": 6750,
+    "stepGoal": 7500
+  },
+  {
+    "calendarDate": "2026-12-07",
+    "totalSteps": 9250,
+    "totalDistance": 6937,
+    "stepGoal": 7500
+  },
+  {
+    "calendarDate": "2026-12-08",
+    "totalSteps": 9500,
+    "totalDistance": 7125,
+    "stepGoal": 7500
+  }
+]

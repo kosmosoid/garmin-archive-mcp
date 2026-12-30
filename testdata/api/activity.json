@@ -1,0 +1,105 @@
+{
+  "activityId": 1000000001,
+  "activityUUID": {
+    "uuid": "00000000-0000-4000-8000-000000000001"
+  },
+  "activityName": "Walking",
+  "userProfileId": 1,
+  "isMultiSportParent": false,
+  "activityTypeDTO": {
+    "typeId": 9,
+    "typeKey": "walking",
+    "parentTypeId": 17
+  },
+  "eventTypeDTO": {
+    "typeId": 9,
+    "typeKey": "uncategorized"
+  },
+  "accessControlRuleDTO": {
+    "typeId": 4,
+    "typeKey": "groups"
+  },
+  "timeZoneUnitDTO": {
+    "timeZone": "Asia/Dhaka"
+  },
+  "metadataDTO": {
+    "isOriginal": true,
+    "fileFormat": {
+      "formatId": 7,
+      "formatKey": "fit"
+    },
+    "lastUpdateDate": "2026-12-09T05:00:00.0",
+    "uploadedDate": "2026-12-09T05:00:00.0",
+    "videoUrl": null,
+    "userInfoDto": {
+      "userProfilePk": 1,
+      "displayname": "anon",
+      "fullname": "anon",
+      "profileImageUrlLarge": "",
+      "profileImageUrlMedium": "",
+      "profileImageUrlSmall": "",
+      "userPro": false
+    },
+    "childIds": [],
+    "childActivityTypes": [],
+    "sensors": null,
+    "activityImages": [],
+    "manufacturer": "GARMIN",
+    "lapCount": 4,
+    "eBikeMaxAssistModes": null,
+    "eBikeBatteryUsage": null,
+    "eBikeBatteryRemaining": null,
+    "eBikeAssistModeInfoDTOList": null,
+    "hasRunPowerWindData": null,
+    "calendarEventInfo": null,
+    "hasMultiDayActivities": false,
+    "autoCalcCalories": false,
+    "favorite": false,
+    "elevationCorrected": false,
+    "trimmed": false,
+    "manualActivity": false,
+    "runPowerWindDataEnabled": null,
+    "personalRecord": false,
+    "gcj02": false
+  },
+  "summaryDTO": {
+    "startTimeLocal": "2026-12-09T10:00:00.0",
+    "startTimeGMT": "2026-12-09T04:00:00.0",
+    "startLatitude": 0.01,
+    "startLongitude": 0.01,
+    "distance": 4000.0,
+    "duration": 3000.0,
+    "movingDuration": 2900.0,
+    "elapsedDuration": 3000.0,
+    "elevationGain": 20.0,
+    "elevationLoss": 20.0,
+    "maxElevation": 110.0,
+    "minElevation": 90.0,
+    "avgElevation": 100.0,
+    "averageSpeed": 1.333,
+    "averageMovingSpeed": 1.379,
+    "maxSpeed": 1.8,
+    "calories": 250.0,
+    "bmrCalories": 60.0,
+    "averageHR": 110.0,
+    "maxHR": 130.0,
+    "minHR": 80.0,
+    "averageRunCadence": 105.0,
+    "maxRunCadence": 130.0,
+    "trainingEffect": 1.5,
+    "anaerobicTrainingEffect": 0.0,
+    "aerobicTrainingEffectMessage": "RECOVERY_5",
+    "anaerobicTrainingEffectMessage": "NO_ANAEROBIC_BENEFIT_0",
+    "endLatitude": 0.01,
+    "endLongitude": 0.01,
+    "maxVerticalSpeed": 0.4,
+    "waterEstimated": 300.0,
+    "trainingEffectLabel": "RECOVERY",
+    "activityTrainingLoad": 20.0,
+    "minActivityLapDuration": 750.0,
+    "steps": 5200,
+    "recoveryHeartRate": 20,
+    "differenceBodyBattery": -5,
+    "packWeightCalories": 0
+  }
+}

@@ -1,0 +1,72 @@
+[
+  {
+    "calendarDate": "2026-12-02",
+    "values": {
+      "highStressDuration": 2100,
+      "lowStressDuration": 18900,
+      "overallStressLevel": 25,
+      "restStressDuration": 42000,
+      "mediumStressDuration": 8400
+    }
+  },
+  {
+    "calendarDate": "2026-12-03",
+    "values": {
+      "highStressDuration": 2100,
+      "lowStressDuration": 18900,
+      "overallStressLevel": 25,
+      "restStressDuration": 42000,
+      "mediumStressDuration": 8400
+    }
+  },
+  {
+    "calendarDate": "2026-12-04",
+    "values": {
+      "highStressDuration": 2100,
+      "lowStressDuration": 18900,
+      "overallStressLevel": 25,
+      "restStressDuration": 42000,
+      "mediumStressDuration": 8400
+    }
+  },
+  {
+    "calendarDate": "2026-12-05",
+    "values": {
+      "highStressDuration": 2100,
+      "lowStressDuration": 18900,
+      "overallStressLevel": 25,
+      "restStressDuration": 42000,
+      "mediumStressDuration": 8400
+    }
+  },
+  {
+    "calendarDate": "2026-12-06",
+    "values": {
+      "highStressDuration": 2100,
+      "lowStressDuration": 18900,
+      "overallStressLevel": 25,
+      "restStressDuration": 42000,
+      "mediumStressDuration": 8400
+    }
+  },
+  {
+    "calendarDate": "2026-12-07",
+    "values": {
+      "highStressDuration": 2100,
+      "lowStressDuration": 18900,
+      "overallStressLevel": 25,
+      "restStressDuration": 42000,
+      "mediumStressDuration": 8400
+    }
+  },
+  {
+    "calendarDate": "2026-12-08",
+    "values": {
+      "highStressDuration": 2100,
+      "lowStressDuration": 18900,
+      "overallStressLevel": 25,
+      "restStressDuration": 42000,
+      "mediumStressDuration": 8400
+    }
+  }
+]
