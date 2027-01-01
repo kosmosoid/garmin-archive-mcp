@@ -15,7 +15,8 @@ import (
 	"github.com/kosmosoid/garmin-archive-mcp/internal/store"
 )
 
-// Version is reported to MCP clients.
+// Version is reported to MCP clients and by the version command. Release tags
+// must match it.
 const Version = "0.1.0"
 
 const dateLayout = "2006-01-02"

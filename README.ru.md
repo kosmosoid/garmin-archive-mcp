@@ -21,8 +21,7 @@
 
 ## Что понадобится
 
-- macOS. Уведомления и расписание работают через `osascript` и `launchd`; на других системах программа не проверялась.
-- Go 1.26.4 или новее для сборки.
+- macOS 12 или новее, Apple Silicon или Intel. Уведомления и расписание работают через `osascript` и `launchd`; на других системах программа не проверялась.
 - Аккаунт Garmin Connect и ключ Personal API.
 
 ## Быстрый старт
@@ -30,10 +29,12 @@
 **1. Установите программу**
 
 ```sh
-go install github.com/kosmosoid/garmin-archive-mcp/cmd/garmin-archive-mcp@latest
+curl -fsSL https://raw.githubusercontent.com/kosmosoid/garmin-archive-mcp/main/install.sh | sh
 ```
 
-Бинарник окажется в `$(go env GOPATH)/bin`; эта папка должна быть в `PATH`. Сборка из клона репозитория: `go build -o garmin-archive-mcp ./cmd/garmin-archive-mcp`.
+Команда скачает [последний релиз](https://github.com/kosmosoid/garmin-archive-mcp/releases/latest), сверит контрольную сумму и установит программу без `sudo`. Чтобы обновиться, запустите её ещё раз.
+
+Если у вас есть Go 1.26.4 или новее, можно собрать программу самостоятельно: `go install github.com/kosmosoid/garmin-archive-mcp/cmd/garmin-archive-mcp@latest`.
 
 **2. Сохраните ключ API**
 
@@ -78,6 +79,7 @@ garmin-archive-mcp install-launchd
 | `mcp` | Открывает доступ к архиву через MCP (stdio) |
 | `rebuild` | Пересобирает таблицы из исходного архива и заново разбирает все файлы FIT |
 | `install-launchd` | Создаёт агент launchd для синхронизации по расписанию |
+| `version` | Печатает версию |
 
 ### Флаги `sync`
 

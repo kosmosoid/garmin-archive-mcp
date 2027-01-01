@@ -4,6 +4,8 @@ package main
 import (
 	"fmt"
 	"os"
+
+	"github.com/kosmosoid/garmin-archive-mcp/internal/mcpserver"
 )
 
 const usage = `usage: garmin-archive-mcp <command>
@@ -14,6 +16,7 @@ commands:
   mcp               serve the archive over MCP (stdio)
   status            show archive status
   install-launchd   install the scheduled sync job
+  version           print the version
 `
 
 func main() { os.Exit(run(os.Args[1:], os.Stdout, os.Stderr)) }
@@ -34,6 +37,9 @@ func run(args []string, stdout, stderr *os.File) int {
 		return runStatus(stdout, stderr)
 	case "install-launchd":
 		return runInstallLaunchd(stdout, stderr)
+	case "version", "--version":
+		fmt.Fprintln(stdout, mcpserver.Version)
+		return 0
 	default:
 		fmt.Fprintf(stderr, "unknown command %q\n\n%s", args[0], usage)
 		return 2

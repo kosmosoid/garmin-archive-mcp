@@ -21,8 +21,7 @@ MCP answers go to the client you connect, so your health data reaches that clien
 
 ## Requirements
 
-- macOS. Notifications and scheduling use `osascript` and `launchd`; other systems are untested.
-- Go 1.26.4 or newer, to build.
+- macOS 12 or newer, Apple Silicon or Intel. Notifications and scheduling use `osascript` and `launchd`; other systems are untested.
 - A Garmin Connect account and a Personal API key.
 
 ## Quick start
@@ -30,10 +29,12 @@ MCP answers go to the client you connect, so your health data reaches that clien
 **1. Install**
 
 ```sh
-go install github.com/kosmosoid/garmin-archive-mcp/cmd/garmin-archive-mcp@latest
+curl -fsSL https://raw.githubusercontent.com/kosmosoid/garmin-archive-mcp/main/install.sh | sh
 ```
 
-The binary lands in `$(go env GOPATH)/bin`; make sure that directory is in your `PATH`. To build from a clone instead: `go build -o garmin-archive-mcp ./cmd/garmin-archive-mcp`.
+This downloads the [latest release](https://github.com/kosmosoid/garmin-archive-mcp/releases/latest), verifies its checksum and installs the program without `sudo`. Run it again to update.
+
+With Go 1.26.4 or newer you can build it yourself: `go install github.com/kosmosoid/garmin-archive-mcp/cmd/garmin-archive-mcp@latest`.
 
 **2. Save your API key**
 
@@ -78,6 +79,7 @@ This writes a launchd agent that syncs every 30 minutes and at login, and prints
 | `mcp` | Serves the archive over MCP (stdio) |
 | `rebuild` | Recreates the tables from the raw archive and re-parses every FIT file |
 | `install-launchd` | Writes the launchd agent for scheduled syncs |
+| `version` | Prints the version |
 
 ### `sync` flags
 

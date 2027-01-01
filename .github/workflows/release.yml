@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    env:
+      CGO_ENABLED: "0"
+      NAME: garmin-archive-mcp
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.mod
+
+      - name: Test
+        run: |
+          go vet ./...
+          go test ./...
+
+      - name: Build universal binary
+        run: |
+          for arch in arm64 amd64; do
+            GOOS=darwin GOARCH=$arch go build -trimpath -ldflags "-s -w" -o "build/$arch" "./cmd/$NAME"
+          done
+          mkdir dist
+          lipo -create -output "dist/$NAME" build/arm64 build/amd64
+          codesign --force --sign - --identifier "$NAME" "dist/$NAME"
+          codesign --verify --strict "dist/$NAME"
+
+      - name: Check that the tag matches the version in the code
+        run: test "v$("dist/$NAME" version)" = "$GITHUB_REF_NAME"
+
+      - name: Package
+        run: |
+          cp LICENSE README.md README.ru.md dist/
+          tar -czf "$NAME-macos.tar.gz" -C dist "$NAME" LICENSE README.md README.ru.md
+          shasum -a 256 "$NAME-macos.tar.gz" > "$NAME-macos.tar.gz.sha256"
+
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "$GITHUB_REF_NAME" "$NAME-macos.tar.gz" "$NAME-macos.tar.gz.sha256"
