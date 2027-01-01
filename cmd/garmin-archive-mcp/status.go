@@ -48,6 +48,9 @@ func writeStatus(w io.Writer, db *store.DB, paths config.Paths, now time.Time) e
 	}
 	fmt.Fprintf(w, "  latest day with data: %s\n", latest)
 	fmt.Fprintf(w, "  consecutive failed runs: %d\n", f.ConsecutiveFailures)
+	if f.RunningSinceUTC != nil {
+		fmt.Fprintf(w, "  sync in progress: started %s ago\n", now.Sub(*f.RunningSinceUTC).Round(time.Second))
+	}
 	if f.Warning != "" {
 		fmt.Fprintf(w, "  warning: %s\n", f.Warning)
 	}

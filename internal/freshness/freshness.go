@@ -12,13 +12,18 @@ const StaleAfter = 6 * time.Hour
 
 const authWarning = "The Garmin API key has expired or was revoked: create a new one at connect.garmin.com/app/settings/personalApiToken"
 
+// maxRunAge is the age past which an unfinished run is taken for a crashed one.
+const maxRunAge = 6 * time.Hour
+
 // Freshness summarises sync health for MCP and notifications.
 type Freshness struct {
 	LastSuccessUTC      *time.Time
 	LatestDataDate      string
 	AuthFailed          bool
 	ConsecutiveFailures int
-	Warning             string
+	// RunningSinceUTC is the start of the sync in progress, nil if there is none.
+	RunningSinceUTC *time.Time
+	Warning         string
 }
 
 // Compute derives freshness from sync_runs and the days table.
@@ -75,8 +80,28 @@ func Compute(db *sql.DB, now time.Time) (Freshness, error) {
 		return f, err
 	}
 
+	// The newest run is in progress if it has no end yet.
+	var started string
+	var finished sql.NullString
+	err = db.QueryRow(`SELECT started_at, finished_at FROM sync_runs ORDER BY started_at DESC LIMIT 1`).Scan(&started, &finished)
+	if err != nil && err != sql.ErrNoRows {
+		return f, err
+	}
+	if err == nil && !finished.Valid {
+		t, err := time.Parse(time.RFC3339Nano, started)
+		if err != nil {
+			return f, err
+		}
+		if now.Sub(t) < maxRunAge {
+			t = t.UTC()
+			f.RunningSinceUTC = &t
+		}
+	}
+
 	var w []string
 	switch {
+	case f.LastSuccessUTC == nil && f.RunningSinceUTC != nil:
+		w = append(w, "The first download is still running: recent days appear first, older history follows")
 	case f.LastSuccessUTC == nil:
 		w = append(w, "No sync has succeeded yet")
 	case now.Sub(*f.LastSuccessUTC) > StaleAfter:

@@ -54,6 +54,30 @@ func TestCompute_AuthFailedWarning(t *testing.T) {
 	}
 }
 
+func TestCompute_RunInProgress(t *testing.T) {
+	db := open(t)
+	if err := db.StartRun(now.Add(-7 * time.Hour)); err != nil {
+		t.Fatal(err)
+	}
+	if f, err := Compute(db.DB, now); err != nil || f.RunningSinceUTC != nil {
+		t.Fatalf("a crashed run counts as running: %+v %v", f, err)
+	}
+	start := now.Add(-time.Minute)
+	if err := db.StartRun(start); err != nil {
+		t.Fatal(err)
+	}
+	f, err := Compute(db.DB, now)
+	if err != nil || f.RunningSinceUTC == nil || !f.RunningSinceUTC.Equal(start) || !strings.Contains(f.Warning, "first download") {
+		t.Fatalf("first run: %+v %v", f, err)
+	}
+	if err := db.FinishRun(start, now, true, 1, "", false); err != nil {
+		t.Fatal(err)
+	}
+	if f, _ = Compute(db.DB, now); f.RunningSinceUTC != nil || f.Warning != "" {
+		t.Fatalf("finished: %+v", f)
+	}
+}
+
 func TestCompute_ConsecutiveFailuresAndLatestDate(t *testing.T) {
 	db := open(t)
 	run(t, db, now.Add(-5*time.Hour), 1, 0)

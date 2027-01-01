@@ -141,6 +141,19 @@ func syncMain(ctx context.Context, args []string, stderr io.Writer, notifyExec f
 			rebuildErr = err
 		}
 	}
+	// Tables are normally built once, at the end of a run. Until the first sync
+	// succeeds they are also built along the way, so that a new user sees recent
+	// data within minutes instead of after the whole run.
+	if f, err := freshness.Compute(db.DB, started); err == nil && f.LastSuccessUTC == nil {
+		o.Checkpoint = func() {
+			if ctx.Err() != nil {
+				return
+			}
+			if err := derive.Rebuild(ctx, db, paths); err != nil {
+				fmt.Fprintln(stderr, "warning: rebuild:", err) // retried at the end of the run
+			}
+		}
+	}
 	res := syncer.Run(ctx, client, db, paths, o)
 	if !runStarted {
 		fmt.Fprintln(stderr, "error:", res.Err)

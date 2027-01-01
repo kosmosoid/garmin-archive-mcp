@@ -17,7 +17,7 @@ import (
 
 // Version is reported to MCP clients and by the version command. Release tags
 // must match it.
-const Version = "0.2.0"
+const Version = "0.2.1"
 
 const dateLayout = "2006-01-02"
 
@@ -154,6 +154,7 @@ type freshnessOut struct {
 	LatestDataDate      string   `json:"latest_data_date"`
 	AuthFailed          bool     `json:"auth_failed"`
 	ConsecutiveFailures int      `json:"consecutive_failures"`
+	SyncInProgress      bool     `json:"sync_in_progress"`
 }
 
 // freshness computes the data_freshness block and the warning text
@@ -164,7 +165,7 @@ func (t *tools) freshness() (freshnessOut, string, error) {
 	if err != nil {
 		return freshnessOut{}, "", err
 	}
-	out := freshnessOut{LatestDataDate: f.LatestDataDate, AuthFailed: f.AuthFailed, ConsecutiveFailures: f.ConsecutiveFailures}
+	out := freshnessOut{LatestDataDate: f.LatestDataDate, AuthFailed: f.AuthFailed, ConsecutiveFailures: f.ConsecutiveFailures, SyncInProgress: f.RunningSinceUTC != nil}
 	if f.LastSuccessUTC != nil {
 		s := f.LastSuccessUTC.Format(time.RFC3339)
 		out.LastSuccessUTC = &s
@@ -196,8 +197,8 @@ func (t *tools) withFreshness(res obj, extraWarnings ...string) error {
 	return nil
 }
 
-const syncStatusDesc = "Archive health: data_freshness (last successful sync, age in hours, latest date present in the days table, auth_failed, consecutive failed runs), " +
-	"warning if data is stale or the Garmin key expired, the last sync run, and backfill progress per endpoint " +
+const syncStatusDesc = "Archive health: data_freshness (last successful sync, age in hours, latest date present in the days table, auth_failed, consecutive failed runs, sync_in_progress), " +
+	"warning if data is stale, the first download is not finished or the Garmin key expired, the last sync run, and backfill progress per endpoint " +
 	"(backfill_cursor = date up to which history has been downloaded going backwards, oldest_date = earliest date fetched, done = 1 when the whole history is archived)."
 
 func (t *tools) syncStatus(ctx context.Context, _ *mcp.CallToolRequest, _ emptyInput) (*mcp.CallToolResult, obj, error) {

@@ -110,6 +110,27 @@ func TestRun_IncrementalRefetchesLast3Days(t *testing.T) {
 	}
 }
 
+func TestRun_CheckpointsBeforeBackfill(t *testing.T) {
+	db, p := newEnv(t)
+	f := &fakeFetcher{budget: 1000}
+	o := opts(today.AddDays(-200))
+	var at []int
+	o.Checkpoint = func() { at = append(at, len(f.calls)) }
+	if res := Run(context.Background(), f, db, p, o); res.Err != nil {
+		t.Fatal(res.Err)
+	}
+	if len(at) != 2 {
+		t.Fatalf("checkpoints = %v, want 2", at)
+	}
+	before := func(n int, sub string) bool { return strings.Contains(strings.Join(f.calls[:n], "\n"), sub) }
+	if !before(at[0], "/hrv-service/hrv/2026-12-07") || before(at[0], searchPath) {
+		t.Errorf("first checkpoint is not right after the last days: %v", f.calls[:at[0]])
+	}
+	if !before(at[1], searchPath) || before(at[1], "/hrv-service/hrv/2026-12-06") {
+		t.Errorf("second checkpoint is not between activities and backfill: %v", f.calls[:at[1]])
+	}
+}
+
 func TestRun_BackfillNewestFirstAndResumes(t *testing.T) {
 	// Measure the static+incremental prefix with an empty backfill.
 	db0, p0 := newEnv(t)

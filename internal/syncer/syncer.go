@@ -49,6 +49,10 @@ type Options struct {
 	// BeforeSync, if set, is called once the run lock is held and before any
 	// request is made; an error aborts the run.
 	BeforeSync func() error
+	// Checkpoint, if set, is called while the lock is held each time a part of
+	// the recent data is complete: after the last days and after the recent
+	// activities, before the long history backfill.
+	Checkpoint func()
 	// AfterSync, if set, is called with the run's result while the lock is
 	// still held (e.g. to rebuild derived tables); it may update the result.
 	AfterSync func(res *Result)
@@ -178,6 +182,7 @@ func (r *runner) run(ctx context.Context, p config.Paths) {
 		r.res.Err, r.halt = err, true
 		return
 	}
+	r.checkpoint()
 
 	// (3) new activities of the last weeks; the deep history pass comes last so
 	// that it cannot starve the wellness backfill.
@@ -189,6 +194,7 @@ func (r *runner) run(ctx context.Context, p config.Paths) {
 	if !r.fitCatchUp(ctx, p, recentFITCatchUp) {
 		return
 	}
+	r.checkpoint()
 
 	// (4) backfill
 	lower, ok := r.historyStart(ctx)
@@ -208,6 +214,12 @@ func (r *runner) run(ctx context.Context, p config.Paths) {
 
 	// (5) activity history down to the same bound, FIT retries, reconcile
 	r.deepActivities(ctx, p, lower)
+}
+
+func (r *runner) checkpoint() {
+	if r.o.Checkpoint != nil {
+		r.o.Checkpoint()
+	}
 }
 
 // recentActivityDays bounds the new-activity pass that runs before the wellness backfill.

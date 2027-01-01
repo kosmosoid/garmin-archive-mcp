@@ -154,8 +154,8 @@ func (s *setup) wizard() error {
 	}
 	s.say("\nDone.")
 	if scheduled {
-		s.say("Your data is downloading in the background. Recent days come first;")
-		s.say("years of history take several runs, one every 30 minutes.")
+		s.say("Your data is downloading in the background. The last days appear within")
+		s.say("a few minutes; years of history take several runs, one every 30 minutes.")
 		s.say("Check progress:  %s status", s.command())
 	} else {
 		s.say("Download your data:  %s sync", s.command())

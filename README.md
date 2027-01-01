@@ -48,7 +48,7 @@ garmin-archive-mcp setup
 
 Setup asks for the key and checks it with Garmin. It then offers to connect Claude Code and the Claude app, if you have them, and to sync every 30 minutes in the background. You can run it again at any time, for example when the key expires.
 
-The first download starts right away. Recent days come first; years of history take several runs. `garmin-archive-mcp status` shows the progress.
+The first download starts right away. The last days appear within a few minutes; years of history take several runs. `garmin-archive-mcp status` shows the progress.
 
 ### Manual setup
 
