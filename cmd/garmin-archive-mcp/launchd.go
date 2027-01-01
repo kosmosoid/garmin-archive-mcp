@@ -39,30 +39,48 @@ func renderPlist(binary, logPath, dataDir string) (string, error) {
 	return b.String(), err
 }
 
-// installLaunchd writes the plist under home/Library/LaunchAgents and creates
-// the log directory. It never runs launchctl; it prints the command instead.
-func installLaunchd(home, binary, dataDir string, uid int, stdout io.Writer) error {
+// writeLaunchAgent writes the plist under home/Library/LaunchAgents, creates
+// the log directory and returns the plist path. It never runs launchctl.
+func writeLaunchAgent(home, binary, dataDir string) (string, error) {
 	logDir := filepath.Join(home, "Library", "Logs", "garmin-archive-mcp")
 	if err := os.MkdirAll(logDir, 0o700); err != nil {
-		return err
+		return "", err
 	}
 	if err := os.Chmod(logDir, 0o700); err != nil {
-		return err
+		return "", err
 	}
 	content, err := renderPlist(binary, filepath.Join(logDir, "sync.log"), dataDir)
 	if err != nil {
-		return err
+		return "", err
 	}
 	agents := filepath.Join(home, "Library", "LaunchAgents")
 	if err := os.MkdirAll(agents, 0o755); err != nil {
-		return err
+		return "", err
 	}
 	plist := filepath.Join(agents, launchdLabel+".plist")
 	if err := os.WriteFile(plist, []byte(content), 0o644); err != nil {
+		return "", err
+	}
+	return plist, nil
+}
+
+// installLaunchd writes the launch agent and prints the command that enables it.
+func installLaunchd(home, binary, dataDir string, uid int, stdout io.Writer) error {
+	plist, err := writeLaunchAgent(home, binary, dataDir)
+	if err != nil {
 		return err
 	}
 	fmt.Fprintf(stdout, "Wrote %s\nTo enable it, run:\n  launchctl bootstrap gui/%d %s\n", plist, uid, plist)
 	return nil
+}
+
+// executablePath is the absolute path of this program with symlinks resolved.
+func executablePath() (string, error) {
+	exe, err := os.Executable()
+	if err != nil {
+		return "", err
+	}
+	return filepath.EvalSymlinks(exe)
 }
 
 func runInstallLaunchd(stdout, stderr io.Writer) int {
@@ -71,10 +89,7 @@ func runInstallLaunchd(stdout, stderr io.Writer) int {
 		fmt.Fprintln(stderr, "error:", err)
 		return 1
 	}
-	exe, err := os.Executable()
-	if err == nil {
-		exe, err = filepath.EvalSymlinks(exe)
-	}
+	exe, err := executablePath()
 	if err != nil {
 		fmt.Fprintln(stderr, "error:", err)
 		return 1

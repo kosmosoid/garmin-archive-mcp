@@ -11,6 +11,7 @@ import (
 const usage = `usage: garmin-archive-mcp <command>
 
 commands:
+  setup             save the API key, connect Claude and schedule syncs
   sync              download new data from Garmin Connect
   rebuild           rebuild the database from stored raw data
   mcp               serve the archive over MCP (stdio)
@@ -27,6 +28,8 @@ func run(args []string, stdout, stderr *os.File) int {
 		return 2
 	}
 	switch args[0] {
+	case "setup":
+		return runSetup(stdout, stderr)
 	case "sync":
 		return runSync(args[1:], stderr)
 	case "rebuild":

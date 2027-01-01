@@ -36,44 +36,48 @@ This downloads the [latest release](https://github.com/kosmosoid/garmin-archive-
 
 With Go 1.26.4 or newer you can build it yourself: `go install github.com/kosmosoid/garmin-archive-mcp/cmd/garmin-archive-mcp@latest`.
 
-**2. Save your API key**
+**2. Create an API key**
 
-Create a key at [connect.garmin.com/app/settings/personalApiToken](https://connect.garmin.com/app/settings/personalApiToken), copy it, then run:
+Open [connect.garmin.com/app/settings/personalApiToken](https://connect.garmin.com/app/settings/personalApiToken), create a key and copy it. Garmin shows it only once.
+
+**3. Run setup**
 
 ```sh
+garmin-archive-mcp setup
+```
+
+Setup asks for the key and checks it with Garmin. It then offers to connect Claude Code and the Claude app, if you have them, and to sync every 30 minutes in the background. You can run it again at any time, for example when the key expires.
+
+The first download starts right away. Recent days come first; years of history take several runs. `garmin-archive-mcp status` shows the progress.
+
+### Manual setup
+
+Everything `setup` does can be done by hand.
+
+```sh
+# Save the key you copied
 mkdir -p ~/.config/garmin
 (umask 077; pbpaste > ~/.config/garmin/connect-personal-api-key)
-```
 
-**3. Download your data**
-
-```sh
+# Download data: up to 500 requests per run, at most one per second.
+# Repeat until status shows "done" for every endpoint.
 garmin-archive-mcp sync
 garmin-archive-mcp status
-```
 
-One run makes up to 500 requests, at most one per second. History is fetched in portions: repeat `sync` until `status` shows `done` for every endpoint, or let the scheduled job do it.
+# Connect Claude Code
+claude mcp add garmin-archive-mcp --scope user -- "$(command -v garmin-archive-mcp)" mcp
 
-**4. Connect Claude Code**
-
-```sh
-claude mcp add garmin-archive-mcp -- "$(command -v garmin-archive-mcp)" mcp
-```
-
-Any other MCP client works too: have it start `garmin-archive-mcp mcp` over stdio.
-
-**5. Sync automatically (optional)**
-
-```sh
+# Write the launchd agent for background syncs; prints the command that enables it
 garmin-archive-mcp install-launchd
 ```
 
-This writes a launchd agent that syncs every 30 minutes and at login, and prints the `launchctl` command that enables it. It does not run that command for you.
+Any other MCP client works too: have it start `garmin-archive-mcp mcp` over stdio.
 
 ## Commands
 
 | Command | What it does |
 |---|---|
+| `setup` | Saves the key, connects Claude and schedules syncs |
 | `sync` | Downloads new data and updates the tables |
 | `status` | Shows freshness, backfill progress and recent errors |
 | `mcp` | Serves the archive over MCP (stdio) |
@@ -119,7 +123,7 @@ The API key is looked up in this order:
 
 **launchd does not see variables from your shell**, so scheduled syncs need the key in the file.
 
-Data lives in `~/Library/Application Support/garmin-archive-mcp/`. Set `GARMIN_ARCHIVE_DATA_DIR` to move it, and set it before `install-launchd` so that the agent uses the same place.
+Data lives in `~/Library/Application Support/garmin-archive-mcp/`. Set `GARMIN_ARCHIVE_DATA_DIR` to move it, and set it before `setup` or `install-launchd` so that background syncs use the same place.
 
 | File | Contents |
 |---|---|
@@ -134,7 +138,7 @@ Menstrual cycle endpoints are synced only if you use them: once every 30 days th
 
 ## Troubleshooting
 
-**The key expired.** Create a new one, replace the contents of the key file, delete `token.json` from the data directory and run `garmin-archive-mcp sync`.
+**The key expired.** Create a new one and run `garmin-archive-mcp setup` again.
 
 **Scheduled syncs do not run.** Read `~/Library/Logs/garmin-archive-mcp/sync.log`, then `garmin-archive-mcp status`.
 

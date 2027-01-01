@@ -17,7 +17,7 @@ import (
 
 // Version is reported to MCP clients and by the version command. Release tags
 // must match it.
-const Version = "0.1.0"
+const Version = "0.2.0"
 
 const dateLayout = "2006-01-02"
 

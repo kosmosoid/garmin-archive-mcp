@@ -63,15 +63,45 @@ func ResolveAPIKey(keyFile string, getenv func(string) string) (string, error) {
 		}
 		return key, nil
 	}
-	home, err := os.UserHomeDir()
+	def, err := DefaultKeyFile()
 	if err != nil {
-		return "", fmt.Errorf("resolve home dir: %w", err)
+		return "", err
 	}
-	def := filepath.Join(home, ".config", "garmin", "connect-personal-api-key")
 	if _, err := os.Stat(def); err != nil {
 		return "", errors.New("no API key: use --api-key-file, GARMIN_PERSONAL_API_KEY or " + def)
 	}
 	return readKeyFile(def)
+}
+
+// DefaultKeyFile is where the API key is looked up when neither a flag nor the
+// environment names one.
+func DefaultKeyFile() (string, error) {
+	home, err := os.UserHomeDir()
+	if err != nil {
+		return "", fmt.Errorf("resolve home dir: %w", err)
+	}
+	return filepath.Join(home, ".config", "garmin", "connect-personal-api-key"), nil
+}
+
+// SaveAPIKey writes the key to path atomically with mode 0600.
+func SaveAPIKey(path, key string) error {
+	dir := filepath.Dir(path)
+	if err := os.MkdirAll(dir, 0o700); err != nil {
+		return err
+	}
+	f, err := os.CreateTemp(dir, ".key-*") // created with mode 0600
+	if err != nil {
+		return err
+	}
+	defer os.Remove(f.Name())
+	if _, err := f.WriteString(key + "\n"); err != nil {
+		f.Close()
+		return err
+	}
+	if err := f.Close(); err != nil {
+		return err
+	}
+	return os.Rename(f.Name(), path)
 }
 
 func readKeyFile(path string) (string, error) {

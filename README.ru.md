@@ -36,44 +36,48 @@ curl -fsSL https://raw.githubusercontent.com/kosmosoid/garmin-archive-mcp/main/i
 
 Если у вас есть Go 1.26.4 или новее, можно собрать программу самостоятельно: `go install github.com/kosmosoid/garmin-archive-mcp/cmd/garmin-archive-mcp@latest`.
 
-**2. Сохраните ключ API**
+**2. Создайте ключ API**
 
-Создайте ключ на [connect.garmin.com/app/settings/personalApiToken](https://connect.garmin.com/app/settings/personalApiToken), скопируйте его и выполните:
+Откройте [connect.garmin.com/app/settings/personalApiToken](https://connect.garmin.com/app/settings/personalApiToken), создайте ключ и скопируйте его. Garmin показывает ключ только один раз.
+
+**3. Запустите настройку**
 
 ```sh
+garmin-archive-mcp setup
+```
+
+Программа попросит ключ и проверит его в Garmin. Затем предложит подключить Claude Code и приложение Claude, если они у вас есть, и включить синхронизацию в фоне каждые 30 минут. Настройку можно запускать повторно, например когда истечёт ключ.
+
+Загрузка начнётся сразу. Сначала появятся последние дни, а история за годы загрузится за несколько запусков. Ход загрузки показывает `garmin-archive-mcp status`.
+
+### Настройка вручную
+
+Всё, что делает `setup`, можно сделать самостоятельно.
+
+```sh
+# Сохранить скопированный ключ
 mkdir -p ~/.config/garmin
 (umask 077; pbpaste > ~/.config/garmin/connect-personal-api-key)
-```
 
-**3. Скачайте данные**
-
-```sh
+# Скачать данные: до 500 запросов за запуск, не чаще одного в секунду.
+# Повторяйте, пока status не покажет done по всем эндпоинтам.
 garmin-archive-mcp sync
 garmin-archive-mcp status
-```
 
-За один запуск выполняется до 500 запросов, не чаще одного в секунду. История загружается частями: повторяйте `sync`, пока `status` не покажет `done` по всем эндпоинтам, или доверьте это запуску по расписанию.
+# Подключить Claude Code
+claude mcp add garmin-archive-mcp --scope user -- "$(command -v garmin-archive-mcp)" mcp
 
-**4. Подключите Claude Code**
-
-```sh
-claude mcp add garmin-archive-mcp -- "$(command -v garmin-archive-mcp)" mcp
-```
-
-Подойдёт и любой другой клиент MCP: он должен запускать `garmin-archive-mcp mcp` через stdio.
-
-**5. Включите автоматическую синхронизацию (по желанию)**
-
-```sh
+# Создать агент launchd для фоновой синхронизации; команда включения будет напечатана
 garmin-archive-mcp install-launchd
 ```
 
-Команда создаёт агент launchd, который запускает синхронизацию каждые 30 минут и при входе в систему, и печатает команду `launchctl` для его включения. Сама она эту команду не выполняет.
+Подойдёт и любой другой клиент MCP: он должен запускать `garmin-archive-mcp mcp` через stdio.
 
 ## Команды
 
 | Команда | Что делает |
 |---|---|
+| `setup` | Сохраняет ключ, подключает Claude и включает синхронизацию по расписанию |
 | `sync` | Скачивает новые данные и обновляет таблицы |
 | `status` | Показывает свежесть данных, ход загрузки истории и последние ошибки |
 | `mcp` | Открывает доступ к архиву через MCP (stdio) |
@@ -119,7 +123,7 @@ garmin-archive-mcp install-launchd
 
 **launchd не видит переменные из вашей оболочки**, поэтому для синхронизации по расписанию ключ должен лежать в файле.
 
-Данные хранятся в `~/Library/Application Support/garmin-archive-mcp/`. Другую папку можно задать через `GARMIN_ARCHIVE_DATA_DIR`; сделайте это до `install-launchd`, чтобы агент использовал ту же папку.
+Данные хранятся в `~/Library/Application Support/garmin-archive-mcp/`. Другую папку можно задать через `GARMIN_ARCHIVE_DATA_DIR`; сделайте это до `setup` или `install-launchd`, чтобы фоновая синхронизация использовала ту же папку.
 
 | Файл | Содержимое |
 |---|---|
@@ -134,7 +138,7 @@ garmin-archive-mcp install-launchd
 
 ## Если что-то не работает
 
-**Истёк ключ.** Создайте новый, замените содержимое файла с ключом, удалите `token.json` из папки данных и запустите `garmin-archive-mcp sync`.
+**Истёк ключ.** Создайте новый и ещё раз запустите `garmin-archive-mcp setup`.
 
 **Не работает синхронизация по расписанию.** Посмотрите `~/Library/Logs/garmin-archive-mcp/sync.log`, затем `garmin-archive-mcp status`.
 

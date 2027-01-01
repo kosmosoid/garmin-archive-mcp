@@ -46,8 +46,13 @@ main() {
 	echo "Installed $NAME $("$dir/$NAME" version) to $dir"
 
 	case ":$PATH:" in
-	*":$dir:"*) ;;
+	*":$dir:"*)
+		echo
+		echo "Next, run:  $NAME setup"
+		;;
 	*)
+		echo
+		echo "Next, run:  \"$dir/$NAME\" setup"
 		echo
 		echo "$dir is not in your PATH. Add it, then open a new terminal window:"
 		echo "  echo 'export PATH=\"$dir:\$PATH\"' >> ~/.zshrc"
